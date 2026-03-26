@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garage 7700 – Car Wash &amp; Detailing in Avadi, Chennai</title>
+  <meta name="description" content="Garage 7700 is Avadi's premier car wash and detailing centre. Expert polishing, waxing, interior cleaning, and accessories. Open daily on Chennai Tiruvallur High Road." />
+  <meta property="og:title" content="Garage 7700 – Avadi's #1 Car Wash & Detailing" />
+  <meta property="og:description" content="Professional car wash, polishing, waxing & upholstery cleaning. Rated 4.8★. Sekkadu, Avadi, Chennai." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    body { overflow-x: hidden; font-family: 'Rajdhani', sans-serif; background: #0d0d0d; color: #d4d4d4; }
+
+    :root {
+      --chrome: #c0c8d0;
+      --chrome-bright: #e8eef4;
+      --accent: #00a8e8;
+      --accent-dim: #0088c0;
+      --dark: #0d0d0d;
+      --dark2: #141414;
+      --dark3: #1c1c1c;
+      --dark4: #242424;
+      --red: #e83000;
+      --text: #d4d4d4;
+      --text-muted: #777;
+      --white: #ffffff;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,168,232,0.15);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 42px; height: 42px;
+      background: var(--accent); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem; color: var(--dark); letter-spacing: 0.02em;
+      line-height: 1; flex-direction: column; text-align: center;
+      padding: 2px;
+    }
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 0.06em; color: var(--white);
+    }
+    .logo-text span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: var(--dark);
+      padding: 0.55rem 1.4rem; border-radius: 3px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem; letter-spacing: 0.12em;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 44px; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-cta:hover { background: var(--accent-dim); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; border: none; background: none;
+      padding: 8px; min-width: 44px; min-height: 44px;
+      justify-content: center; align-items: center;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--dark2);
+      border-bottom: 2px solid var(--accent);
+      padding: 1.5rem 5% 2rem; z-index: 999;
+      flex-direction: column;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text); text-decoration: none;
+      padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      min-height: 44px; display: flex; align-items: center;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-cta {
+      margin-top: 1.2rem !important;
+      background: var(--accent) !important; color: var(--dark) !important;
+      justify-content: center; border-radius: 3px;
+      font-weight: 700 !important; border: none !important;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden; padding: 110px 5% 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://picsum.photos/seed/garage7700-hero/1600/900') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(13,13,13,0.97) 40%, rgba(13,13,13,0.6) 100%);
+    }
+    /* animated scan line */
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,168,232,0.025) 2px,
+        rgba(0,168,232,0.025) 4px
+      );
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid rgba(0,168,232,0.4); padding: 0.35rem 0.9rem;
+      border-radius: 2px; margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: ''; display: block; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--accent);
+      animation: blink 1.4s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.8rem, 9vw, 7.5rem);
+      line-height: 0.9; letter-spacing: 0.03em;
+      color: var(--white); margin-bottom: 0.3rem;
+    }
+    .hero-title .chrome {
+      background: linear-gradient(135deg, #a0b0c0, #e8eef4, #8090a0, #c0ccd6);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-title .blue { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem; line-height: 1.7; color: #999;
+      max-width: 500px; margin: 1.4rem 0 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: var(--dark);
+      padding: 1rem 2rem; border-radius: 3px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem; letter-spacing: 0.12em;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 52px; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--accent-dim); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--chrome-bright);
+      padding: 1rem 2rem; border-radius: 3px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem; letter-spacing: 0.12em;
+      text-decoration: none; border: 2px solid rgba(192,200,208,0.35);
+      min-height: 52px; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2.5rem;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--chrome-bright); line-height: 1;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--text-muted); margin-top: 0.2rem;
+    }
+
+    /* ─── COMMON ─── */
+    section { scroll-margin-top: 68px; }
+    .section-inner { max-width: 1180px; margin: 0 auto; padding: 0 5%; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      letter-spacing: 0.04em; color: var(--white); line-height: 1;
+    }
+    .section-title em { color: var(--accent); font-style: normal; }
+    .section-title .chrome-text {
+      background: linear-gradient(135deg, #a0b0c0, #e8eef4, #8090a0);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 100px 0; background: var(--dark2); }
+    .services-header { margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: rgba(0,168,232,0.06);
+    }
+    .service-card {
+      background: var(--dark3); padding: 2.5rem 2rem;
+      position: relative; overflow: hidden; transition: background 0.25s;
+    }
+    .service-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+    }
+    .service-card:hover { background: var(--dark4); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; color: rgba(0,168,232,0.08);
+      line-height: 1; position: absolute; top: 1rem; right: 1.5rem;
+      letter-spacing: 0.04em; transition: color 0.25s;
+    }
+    .service-card:hover .service-num { color: rgba(0,168,232,0.15); }
+    .service-icon {
+      width: 50px; height: 50px; border-radius: 6px;
+      background: rgba(0,168,232,0.1);
+      border: 1px solid rgba(0,168,232,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.3rem; font-size: 1.3rem; color: var(--accent);
+    }
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem; letter-spacing: 0.06em;
+      color: var(--white); margin-bottom: 0.6rem;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── WHY US ─── */
+    #why { padding: 100px 0; background: var(--dark); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .why-img-stack { position: relative; }
+    .why-img-main {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px;
+      filter: grayscale(15%);
+    }
+    .why-img-accent {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 45%; aspect-ratio: 1; object-fit: cover; border-radius: 4px;
+      border: 3px solid var(--dark);
+    }
+    .why-badge {
+      position: absolute; top: 1.5rem; left: 1.5rem;
+      background: var(--accent); padding: 0.8rem 1rem;
+      border-radius: 3px; text-align: center;
+    }
+    .why-badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; color: var(--dark); line-height: 1;
+    }
+    .why-badge-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(13,13,13,0.75);
+    }
+    .why-text .section-title { margin-bottom: 1.5rem; }
+    .why-text p { font-size: 1rem; line-height: 1.8; color: #999; margin-bottom: 1.2rem; }
+    .why-list { list-style: none; margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .why-list li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.92rem; font-weight: 600; color: var(--text);
+    }
+    .why-list i { color: var(--accent); font-size: 0.85rem; width: 16px; }
+
+    /* ─── PACKAGES / PRICING ─── */
+    #pricing { padding: 100px 0; background: var(--dark2); }
+    .pricing-header { text-align: center; margin-bottom: 4rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .pkg-card {
+      background: var(--dark3); border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 2.2rem 1.8rem; position: relative; overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .pkg-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, #001a26 0%, var(--dark3) 55%);
+    }
+    .pkg-card:not(.featured):hover { border-color: rgba(0,168,232,0.4); transform: translateY(-4px); }
+    .pkg-badge {
+      position: absolute; top: 0; right: 0;
+      background: var(--accent); color: var(--dark);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem;
+      border-bottom-left-radius: 4px;
+    }
+    .pkg-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 0.08em; color: var(--chrome);
+      margin-bottom: 0.3rem;
+    }
+    .pkg-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .pkg-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--white); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .pkg-price sup { font-size: 1.3rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+    .pkg-vehicle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.8rem; }
+    .pkg-features { list-style: none; margin-bottom: 2rem; }
+    .pkg-features li {
+      display: flex; align-items: center; gap: 0.55rem;
+      font-size: 0.88rem; color: #bbb;
+      padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .pkg-features li:last-child { border-bottom: none; }
+    .pkg-features i { color: var(--accent); font-size: 0.75rem; width: 14px; }
+    .pkg-cta {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; padding: 0.9rem; border-radius: 3px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem; letter-spacing: 0.12em;
+      text-decoration: none; min-height: 48px;
+      transition: all 0.2s;
+    }
+    .pkg-card.featured .pkg-cta { background: var(--accent); color: var(--dark); }
+    .pkg-card.featured .pkg-cta:hover { background: var(--accent-dim); }
+    .pkg-card:not(.featured) .pkg-cta {
+      background: transparent; color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .pkg-card:not(.featured) .pkg-cta:hover { background: var(--accent); color: var(--dark); }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { padding: 100px 0; background: var(--dark); }
+    .testimonials-header { margin-bottom: 3.5rem; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testi-card {
+      background: var(--dark3); border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 1.8rem; transition: border-color 0.25s;
+    }
+    .testi-card:hover { border-color: rgba(0,168,232,0.25); }
+    .testi-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: rgba(0,168,232,0.25);
+      line-height: 0.8; margin-bottom: 1rem;
+    }
+    .testi-stars { display: flex; gap: 0.25rem; margin-bottom: 1rem; }
+    .testi-stars i { color: var(--accent); font-size: 0.8rem; }
+    .testi-text { font-size: 0.95rem; line-height: 1.75; color: #bbb; margin-bottom: 1.5rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); display: flex; align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; color: var(--dark);
+    }
+    .testi-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem; letter-spacing: 0.06em; color: var(--white);
+    }
+    .testi-detail { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+    /* ─── GALLERY ─── */
+    #gallery { padding: 100px 0; background: var(--dark2); }
+    .gallery-header { margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 6px;
+    }
+    .g-item { overflow: hidden; border-radius: 3px; }
+    .g-item:first-child { grid-column: 1 / 3; grid-row: 1 / 2; }
+    .g-item:nth-child(4) { grid-column: 4; grid-row: 1 / 3; }
+    .g-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.45s, filter 0.45s;
+      filter: saturate(0.8);
+    }
+    .g-item:hover img { transform: scale(1.06); filter: saturate(1.2); }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 100px 0; background: var(--dark); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info .section-title { margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .c-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .c-icon {
+      width: 48px; height: 48px; flex-shrink: 0; border-radius: 4px;
+      background: rgba(0,168,232,0.08); border: 1px solid rgba(0,168,232,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 1.05rem;
+    }
+    .c-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem;
+    }
+    .c-value { font-size: 0.98rem; color: var(--text); line-height: 1.6; }
+    .c-value a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .c-value a:hover { text-decoration: underline; }
+    .map-wrap { border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.07); }
+    .cta-strip {
+      margin-top: 3rem;
+      background: linear-gradient(105deg, rgba(0,168,232,0.12) 0%, transparent 100%);
+      border: 1px solid rgba(0,168,232,0.2);
+      border-radius: 6px; padding: 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .cta-strip-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 0.06em; color: var(--white);
+    }
+    .cta-strip-text span { color: var(--accent); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #070707;
+      border-top: 1px solid rgba(0,168,232,0.1);
+      padding: 2.5rem 5%;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .f-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem; letter-spacing: 0.08em; color: var(--white);
+    }
+    .f-logo span { color: var(--accent); }
+    .f-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .f-links a {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .f-links a:hover { color: var(--accent); }
+    .f-copy { font-size: 0.78rem; color: #444; }
+
+    html { scroll-behavior: smooth; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { gap: 3rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .g-item:first-child { grid-column: 1 / 3; }
+      .g-item:nth-child(4) { grid-column: auto; grid-row: auto; }
+      .g-item img { height: 220px; }
+    }
+    @media (max-width: 768px) {
+      nav .nav-links, nav .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-img-accent, .why-badge { display: none; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .why-list { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .g-item:first-child { grid-column: 1; }
+      .cta-strip { flex-direction: column; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo" aria-label="Garage 7700 home">
+      <div class="logo-mark">G<br/>7700</div>
+      <span class="logo-text">Garage <span>7700</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#pricing">Packages</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+919176617707" class="nav-cta" aria-label="Call Garage 7700">
+      <i class="fa fa-phone"></i>&nbsp;Call Now
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <a href="#services" class="mob-link">Services</a>
+    <a href="#why" class="mob-link">About</a>
+    <a href="#pricing" class="mob-link">Packages</a>
+    <a href="#testimonials" class="mob-link">Reviews</a>
+    <a href="#gallery" class="mob-link">Gallery</a>
+    <a href="#contact" class="mob-link">Contact</a>
+    <a href="tel:+919176617707" class="mob-link mobile-cta" aria-label="Call us now">
+      <i class="fa fa-phone"></i>&nbsp; +91 91766 17707
+    </a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" role="img" aria-label="Car being washed and polished at Garage 7700"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Avadi · Chennai Tiruvallur High Road</div>
+      <h1 class="hero-title">
+        <span class="chrome">Your Car</span><br/>
+        <span class="blue">Deserves</span><br/>
+        The Best
+      </h1>
+      <p class="hero-sub">
+        Avadi's most trusted car wash and detailing centre. From express washes
+        to full ceramic protection — we treat every vehicle like it's our own.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:+919176617707" class="btn-primary" aria-label="Call to book a wash">
+          <i class="fa fa-phone"></i>&nbsp;Book a Wash
+        </a>
+        <a href="#services" class="btn-outline" aria-label="View our services">
+          Our Services
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4.8<span>★</span></div>
+          <div class="stat-label">Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-label">Cars Cleaned</div>
+        </div>
+        <div>
+          <div class="stat-num">6<span>+</span></div>
+          <div class="stat-label">Services</div>
+        </div>
+        <div>
+          <div class="stat-num">7</div>
+          <div class="stat-label">Days a Week</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="services-header">
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">Full-Spectrum <em>Car Care</em></h2>
+      </div>
+      <div class="services-grid" role="list">
+        <div class="service-card" role="listitem">
+          <div class="service-num">01</div>
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-shower"></i></div>
+          <div class="service-name">Exterior Car Wash</div>
+          <p class="service-desc">Thorough high-pressure exterior wash removing road grime, dust, and dirt. Leaves your car's body spotless and gleaming.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-num">02</div>
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-spray-can"></i></div>
+          <div class="service-name">Car Polishing</div>
+          <p class="service-desc">Professional machine polishing to remove swirl marks, light scratches, and oxidation — restoring your car's showroom shine.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-num">03</div>
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-robot"></i></div>
+          <div class="service-name">Automatic Car Wash</div>
+          <p class="service-desc">Fast and consistent automatic washing system for quick, thorough cleans — perfect for busy schedules without compromising quality.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-num">04</div>
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-shield-halved"></i></div>
+          <div class="service-name">Car Waxing</div>
+          <p class="service-desc">Premium wax application that seals your paint, repels water, and gives a deep gloss finish that protects against UV and grime.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-num">05</div>
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-couch"></i></div>
+          <div class="service-name">Upholstery Cleaning</div>
+          <p class="service-desc">Deep cleaning of seats, carpets, and interior panels. We remove stains, odours, and dust leaving the cabin fresh and hygienic.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-num">06</div>
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-toolbox"></i></div>
+          <div class="service-name">Accessories &amp; Add-ons</div>
+          <p class="service-desc">Wide range of car accessories including seat covers, floor mats, fragrances, and detailing supplies available in-store.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US / ABOUT -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="why-grid">
+        <div class="why-img-stack">
+          <img
+            src="https://picsum.photos/seed/garage7700-about/700/525"
+            alt="Garage 7700 team detailing a car in Avadi"
+            class="why-img-main"
+          />
+          <img
+            src="https://picsum.photos/seed/garage7700-team/400/400"
+            alt="Close-up of professional car polishing"
+            class="why-img-accent"
+          />
+          <div class="why-badge">
+            <div class="why-badge-num">4.8★</div>
+            <div class="why-badge-label">Rated by<br/>Customers</div>
+          </div>
+        </div>
+        <div class="why-text">
+          <div class="section-tag">Why Garage 7700</div>
+          <h2 class="section-title">Avadi's <em>Most Trusted</em><br/><span class="chrome-text">Car Care Centre</span></h2>
+          <p>
+            Garage 7700 was built for car owners who refuse to settle for mediocre washes.
+            Located on the Chennai Tiruvallur High Road in Sekkadu, Avadi, we've quickly earned
+            a reputation as the go-to destination for meticulous car care in the area.
+          </p>
+          <p>
+            We combine the right products with skilled hands and attention to detail — whether
+            it's a quick exterior wash or a full interior-exterior detailing package, every car
+            leaves our bay looking its absolute best. No shortcuts, no damage, no excuses.
+          </p>
+          <ul class="why-list">
+            <li><i class="fa fa-check-circle"></i> Trained Car Care Experts</li>
+            <li><i class="fa fa-check-circle"></i> Premium Products Used</li>
+            <li><i class="fa fa-check-circle"></i> All Vehicle Types Welcome</li>
+            <li><i class="fa fa-check-circle"></i> No Scratches Guarantee</li>
+            <li><i class="fa fa-check-circle"></i> Quick Turnaround</li>
+            <li><i class="fa fa-check-circle"></i> Accessories In-Store</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / PACKAGES -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="pricing-header">
+        <div class="section-tag">Packages</div>
+        <h2 class="section-title">Choose Your <em>Clean</em></h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pkg-card">
+          <div class="pkg-name">Express Wash</div>
+          <div class="pkg-subtitle">Quick &amp; clean — everyday freshness</div>
+          <div class="pkg-price"><sup>₹</sup>299</div>
+          <div class="pkg-vehicle">Hatchbacks &amp; Sedans</div>
+          <ul class="pkg-features">
+            <li><i class="fa fa-check"></i> High-pressure exterior wash</li>
+            <li><i class="fa fa-check"></i> Wheel &amp; tyre rinse</li>
+            <li><i class="fa fa-check"></i> Window cleaning</li>
+            <li><i class="fa fa-check"></i> Interior vacuum</li>
+          </ul>
+          <a href="tel:+919176617707" class="pkg-cta" aria-label="Call to book express wash">Book Express</a>
+        </div>
+        <div class="pkg-card featured">
+          <div class="pkg-badge">Best Value</div>
+          <div class="pkg-name">Full Detail</div>
+          <div class="pkg-subtitle">Complete inside-out treatment</div>
+          <div class="pkg-price"><sup>₹</sup>999</div>
+          <div class="pkg-vehicle">All Vehicles</div>
+          <ul class="pkg-features">
+            <li><i class="fa fa-check"></i> Full exterior wash &amp; dry</li>
+            <li><i class="fa fa-check"></i> Interior deep clean</li>
+            <li><i class="fa fa-check"></i> Dashboard &amp; panel wipe</li>
+            <li><i class="fa fa-check"></i> Seat &amp; carpet shampoo</li>
+            <li><i class="fa fa-check"></i> Tyre dressing</li>
+            <li><i class="fa fa-check"></i> Air freshener</li>
+          </ul>
+          <a href="tel:+919176617707" class="pkg-cta" aria-label="Call to book full detail">Book Full Detail</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">Premium Polish</div>
+          <div class="pkg-subtitle">Showroom finish &amp; paint protection</div>
+          <div class="pkg-price"><sup>₹</sup>2,499</div>
+          <div class="pkg-vehicle">All Vehicles</div>
+          <ul class="pkg-features">
+            <li><i class="fa fa-check"></i> Full detail included</li>
+            <li><i class="fa fa-check"></i> Machine polishing</li>
+            <li><i class="fa fa-check"></i> Carnauba wax coat</li>
+            <li><i class="fa fa-check"></i> Paint sealant</li>
+            <li><i class="fa fa-check"></i> Engine bay clean</li>
+          </ul>
+          <a href="tel:+919176617707" class="pkg-cta" aria-label="Call to book premium polish">Book Polish</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <div class="section-tag">Reviews</div>
+        <h2 class="section-title">What <em>Customers</em> Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-quote" aria-hidden="true">"</div>
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+          <p class="testi-text">Got my Swift done here — the detailing was absolutely spotless. The team was professional and the whole job was done faster than I expected. Best car wash in Avadi, no question.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">MK</div>
+            <div>
+              <div class="testi-name">Manoj K.</div>
+              <div class="testi-detail">Avadi · Swift Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote" aria-hidden="true">"</div>
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+          <p class="testi-text">My Innova hadn't been properly cleaned in months. They did a full interior-exterior detail and it came out looking brand new. The upholstery shampooing was exceptional — no smell, no stains.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">RS</div>
+            <div>
+              <div class="testi-name">Rajan S.</div>
+              <div class="testi-detail">Pattabiram · Innova Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote" aria-hidden="true">"</div>
+          <div class="testi-stars" aria-label="4 out of 5 stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i>
+          </div>
+          <p class="testi-text">Very reasonable pricing for the quality you get. I bring my car every month now. The polish package gave my old Creta a finish I didn't think was possible. Highly recommend Garage 7700.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">PT</div>
+            <div>
+              <div class="testi-name">Pradeep T.</div>
+              <div class="testi-detail">Avadi · Creta Owner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-inner">
+      <div class="gallery-header">
+        <div class="section-tag">Our Work</div>
+        <h2 class="section-title">See the <em>Difference</em></h2>
+      </div>
+      <div class="gallery-grid" role="list">
+        <div class="g-item" role="listitem">
+          <img src="https://picsum.photos/seed/garage7700-g1/900/480" alt="Exterior wash in progress" loading="lazy" />
+        </div>
+        <div class="g-item" role="listitem">
+          <img src="https://picsum.photos/seed/garage7700-g2/450/240" alt="Car polishing with machine buffer" loading="lazy" />
+        </div>
+        <div class="g-item" role="listitem">
+          <img src="https://picsum.photos/seed/garage7700-g3/450/240" alt="Gleaming exterior after detailing" loading="lazy" />
+        </div>
+        <div class="g-item" role="listitem">
+          <img src="https://picsum.photos/seed/garage7700-g4/450/480" alt="Interior deep cleaning" loading="lazy" />
+        </div>
+        <div class="g-item" role="listitem">
+          <img src="https://picsum.photos/seed/garage7700-g5/450/240" alt="Tyre dressing and rim cleaning" loading="lazy" />
+        </div>
+        <div class="g-item" role="listitem">
+          <img src="https://picsum.photos/seed/garage7700-g6/450/240" alt="Wax coat application" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-tag">Find Us</div>
+          <h2 class="section-title">Visit <em>Garage 7700</em></h2>
+          <div class="contact-details">
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true"><i class="fa fa-phone"></i></div>
+              <div>
+                <div class="c-label">Phone</div>
+                <div class="c-value">
+                  <a href="tel:+919176617707" aria-label="Call Garage 7700">+91 91766 17707</a>
+                </div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true"><i class="fa fa-map-marker-alt"></i></div>
+              <div>
+                <div class="c-label">Address</div>
+                <div class="c-value">
+                  Sekkadu, Chennai Tiruvallur High Road,<br/>
+                  Avadi, Chennai – 600054,<br/>Tamil Nadu
+                </div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true"><i class="fa fa-clock"></i></div>
+              <div>
+                <div class="c-label">Opening Hours</div>
+                <div class="c-value">
+                  Monday – Sunday &nbsp;8:00 AM – 9:00 PM<br/>
+                  <span style="color:var(--accent);font-size:0.85rem;font-weight:600;">Open 7 days a week</span>
+                </div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true"><i class="fa fa-star"></i></div>
+              <div>
+                <div class="c-label">Rating</div>
+                <div class="c-value">4.8 / 5 &nbsp;· Justdial Verified</div>
+              </div>
+            </div>
+          </div>
+          <div class="cta-strip">
+            <div class="cta-strip-text">Ready for a <span>spotless</span> ride?</div>
+            <a href="tel:+919176617707" class="btn-primary" aria-label="Call to book your car wash now">
+              <i class="fa fa-phone"></i>&nbsp;Call Now
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.2!2d80.0983!3d13.1150!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAvadi+Chennai!5e0!3m2!1sen!2sin!4v1"
+              width="100%" height="460"
+              style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Garage 7700 on Google Maps — Avadi, Chennai"
+              aria-label="Google Maps showing Garage 7700 location in Avadi, Chennai">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="f-logo">Garage <span>7700</span></div>
+      <ul class="f-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#pricing">Packages</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:+919176617707" aria-label="Call Garage 7700">+91 91766 17707</a></li>
+      </ul>
+      <div class="f-copy">© 2026 Garage 7700, Avadi, Chennai</div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('hamburgerBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      const open = btn.classList.toggle('open');
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('.mob-link').forEach(link => {
+      link.addEventListener('click', () => {
+        btn.classList.remove('open');
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      });
+    });
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + e.target.id
+              ? 'var(--accent)' : '';
+          });
+        }
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    sections.forEach(s => obs.observe(s));
+  </script>
+</body>
+</html>
